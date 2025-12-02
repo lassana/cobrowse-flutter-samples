@@ -187,6 +187,13 @@ class Contents extends StatelessWidget {
                     child: const Text('Exit this screen'),
                   ),
                 ],
+                TextField(
+                  controller: TextEditingController(text: "Lorem Inpum"),
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 8.0),
+                  ),
+                ),
               ],
             ),
           ),

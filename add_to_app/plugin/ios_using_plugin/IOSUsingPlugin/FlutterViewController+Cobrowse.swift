@@ -50,6 +50,43 @@ private var lastTouchEvent: CBIOTouchEvent? = nil
         }
     }
 
+    @objc(cobrowseKeyDown:)
+    func cobrowseKeyDown(_ keyEvent: CBIOKeyPress) {
+        guard let flutterInput = findFlutterTextInputView(self.view) else {
+            return
+        }
+
+        if keyEvent.state == "keydown" {
+            // Insert/delete via UIKeyInput if available
+            if keyEvent.key.count == 1 {
+                (flutterInput as? UIKeyInput)?.insertText(keyEvent.key)
+            } else if keyEvent.code == "Backspace" {
+                (flutterInput as? UIKeyInput)?.deleteBackward()
+            } else if keyEvent.code == "ArrowLeft" {
+                if let input = flutterInput as? (UIView & UITextInput) {
+                    cobrowseMoveCarat(input, by: -1)
+                }
+            } else if keyEvent.code == "ArrowRight" {
+                if let input = flutterInput as? (UIView & UITextInput) {
+                    cobrowseMoveCarat(input, by: 1)
+                }
+            }
+            return
+        }
+
+        return
+    }
+
+    func cobrowseMoveCarat(_ input: UIView & UITextInput, by places: Int) {
+        guard let start = input.selectedTextRange?.start,
+              let newPosition = input.position(from: start, offset: places),
+              let newRange = input.textRange(from: newPosition, to: newPosition) else {
+            return
+        }
+
+        input.selectedTextRange = newRange
+    }
+
     /// Converts a CBIOTouchEvent into an NSDictionary suitable for sending over a Flutter channel.
     func touchToDictionary(_ touch: CBIOTouchEvent, _ owner: FlutterViewController) -> NSDictionary {
         let dict = NSMutableDictionary()
@@ -70,6 +107,23 @@ private var lastTouchEvent: CBIOTouchEvent? = nil
     func toIso8601String(_ date: Date) -> String {
         let formatter = ISO8601DateFormatter()
         return formatter.string(from: date)
+    }
+
+    func findFlutterTextInputView(_ view: UIView) -> UIView? {
+        if let flutterClass = NSClassFromString("FlutterTextInputView"),
+           view.isKind(of: flutterClass),
+           let _ = view as? (UIView & UITextInput),
+           view.isFirstResponder {
+            return view
+        }
+
+        for subview in view.subviews {
+            if let found = findFlutterTextInputView(subview) {
+                return found
+            }
+        }
+
+        return nil
     }
 
     // MARK: - Flutter channel management
