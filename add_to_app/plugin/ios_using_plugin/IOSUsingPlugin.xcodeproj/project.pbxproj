@@ -180,6 +180,7 @@
 				261836552353DC9600E2709C /* Frameworks */,
 				261836562353DC9600E2709C /* Resources */,
 				7EE0349058A10AC76854983D /* [CP] Embed Pods Frameworks */,
+				044EAA4028882F09077AF9AD /* [CP-User] Embed Flutter Build flutter_module_using_plugin Script */,
 			);
 			buildRules = (
 			);
@@ -299,6 +300,16 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		044EAA4028882F09077AF9AD /* [CP-User] Embed Flutter Build flutter_module_using_plugin Script */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			name = "[CP-User] Embed Flutter Build flutter_module_using_plugin Script";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nset -u\nsource \"${SRCROOT}/../flutter_module_using_plugin/.ios/Flutter/flutter_export_environment.sh\"\nexport VERBOSE_SCRIPT_LOGGING=1 && \"$FLUTTER_ROOT\"/packages/flutter_tools/bin/xcode_backend.sh embed_and_thin";
+		};
 		264480D6F3CD53569FEE3FD4 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;

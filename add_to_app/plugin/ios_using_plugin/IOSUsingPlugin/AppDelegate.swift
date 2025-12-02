@@ -5,6 +5,7 @@
 import UIKit
 import Flutter
 import FlutterPluginRegistrant
+import CobrowseSDK
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -17,6 +18,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         self.flutterEngine = FlutterEngine(name: "io.flutter", project: nil)
         self.flutterEngine?.run(withEntrypoint: nil)
         GeneratedPluginRegistrant.register(with: self.flutterEngine!)
+
+        CobrowseIO.instance().license = "put your license key here"
+        CobrowseIO.instance().start()
 
         return true
     }
