@@ -1,6 +1,7 @@
 package dev.flutter.multipleflutters
 
 import android.app.Application
+import io.cobrowse.CobrowseIO
 import io.flutter.embedding.engine.FlutterEngineGroup
 
 /**
@@ -14,5 +15,8 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         engines = FlutterEngineGroup(this)
+
+        CobrowseIO.instance().license("trial")
+        CobrowseIO.instance().start()
     }
 }
