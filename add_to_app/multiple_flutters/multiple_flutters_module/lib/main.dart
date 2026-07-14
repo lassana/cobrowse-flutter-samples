@@ -72,8 +72,6 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
-    // This is necessary to ensure the method channel gets registered.
-    CobrowseIO.instance.start();
     return Scaffold(
       appBar: AppBar(title: Text(widget.title)),
       body: Center(

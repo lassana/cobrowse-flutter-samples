@@ -1,11 +1,15 @@
 package dev.flutter.multipleflutters
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.FragmentManager
+import io.cobrowse.CobrowseIO
+import io.cobrowse.Session
 import io.flutter.embedding.android.FlutterFragment
 import io.flutter.embedding.engine.FlutterEngineCache
 
@@ -33,6 +37,8 @@ class DoubleFlutterActivity : FragmentActivity(), EngineBindingsDelegate {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val root = LinearLayout(this)
+        restartCobrowse()
+
         root.layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.MATCH_PARENT
@@ -58,9 +64,7 @@ class DoubleFlutterActivity : FragmentActivity(), EngineBindingsDelegate {
             val engine = if (i == 0) topBindings.engine else bottomBindings.engine
             FlutterEngineCache.getInstance().put(engineId.toString(), engine)
             val flutterFragment =
-                FlutterFragment.withCachedEngine(engineId.toString())
-                    .transparencyMode(io.flutter.embedding.android.TransparencyMode.opaque)
-                    .build<FlutterFragment>()
+                FlutterFragment.withCachedEngine(engineId.toString()).build<FlutterFragment>()
             fragmentManager
                 .beginTransaction()
                 .add(
@@ -69,6 +73,8 @@ class DoubleFlutterActivity : FragmentActivity(), EngineBindingsDelegate {
                 )
                 .commit()
         }
+
+        layoutInflater.inflate(R.layout.layout_cobrowse, root, true)
 
         topBindings.attach()
         bottomBindings.attach()
@@ -89,5 +95,27 @@ class DoubleFlutterActivity : FragmentActivity(), EngineBindingsDelegate {
     override fun onNext() {
         val flutterIntent = Intent(this, MainActivity::class.java)
         startActivity(flutterIntent)
+    }
+
+    /** Event from `activity_main.xml`. */
+    fun onRestartCobrowse(view: View) {
+        restartCobrowse()
+    }
+
+    fun restartCobrowse() {
+        CobrowseIO.instance().stop()
+
+        CobrowseIO.instance().api("https://cobrowse.io")
+        CobrowseIO.instance().license("trial")
+        CobrowseIO.instance().setDelegate(object : CobrowseIO.Delegate, CobrowseIO.RedactionDelegate {
+            override fun sessionDidUpdate(session: Session) { }
+            override fun sessionDidEnd(session: Session) { }
+            override fun redactedViews(activity: Activity): List<View?> {
+                return if (activity is DoubleFlutterActivity)
+                    listOf(activity.findViewById(R.id.textview_redacted))
+                else emptyList()
+            }
+        })
+        CobrowseIO.instance().start()
     }
 }

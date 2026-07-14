@@ -43,15 +43,7 @@ class EngineBindings(activity: Activity, delegate: EngineBindingsDelegate, entry
             DartExecutor.DartEntrypoint(
                 FlutterInjector.instance().flutterLoader().findAppBundlePath(), entrypoint
             )
-        engine = app.engines.createAndRunEngine(
-            FlutterEngineGroup.Options(activity)
-                .setDartEntrypoint(dartEntrypoint)
-                .setInitialRoute(null)
-                .setAutomaticallyRegisterPlugins(false))
-        // Re-add all plugins as in `GeneratedPluginRegistrant.java`,
-        // but replace `io.cobrowse.CobrowseIOPlugin` with the custom subclass.
-        engine.plugins.add(CustomCobrowseIOPlugin())
-        engine.plugins.add(io.flutter.plugins.urllauncher.UrlLauncherPlugin())
+        engine = app.engines.createAndRunEngine(activity, dartEntrypoint)
         this.delegate = delegate
         channel = MethodChannel(engine.dartExecutor.binaryMessenger, "multiple-flutters")
     }
