@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' as intl;
+import 'package:cobrowse_sdk_flutter/cobrowseio.dart';
 
 class FormWidgetsDemo extends StatefulWidget {
   const FormWidgetsDemo({super.key});
@@ -52,17 +53,19 @@ class _FormWidgetsDemoState extends State<FormWidgetsDemo> {
                             });
                           },
                         ),
-                        TextFormField(
-                          decoration: const InputDecoration(
-                            border: OutlineInputBorder(),
-                            filled: true,
-                            hintText: 'Enter a description...',
-                            labelText: 'Description',
+                        Redacted(
+                          child: TextFormField(
+                            decoration: const InputDecoration(
+                              border: OutlineInputBorder(),
+                              filled: true,
+                              hintText: '[Redacted] Enter a description...',
+                              labelText: 'Description',
+                            ),
+                            onChanged: (value) {
+                              description = value;
+                            },
+                            maxLines: 5,
                           ),
-                          onChanged: (value) {
-                            description = value;
-                          },
-                          maxLines: 5,
                         ),
                         _FormDatePicker(
                           date: date,
