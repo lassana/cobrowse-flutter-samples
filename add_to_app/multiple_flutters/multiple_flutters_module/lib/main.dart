@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart' as launcher;
+import 'package:cobrowse_sdk_flutter/cobrowseio.dart';
 
 void main() => runApp(const MyApp(color: Colors.blue));
 
@@ -71,12 +72,15 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
+    // This is necessary to ensure the method channel gets registered.
+    CobrowseIO.instance.start();
     return Scaffold(
       appBar: AppBar(title: Text(widget.title)),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            Redacted(child: const Text('This text is redacted')),
             const Text('You have pushed the button this many times:'),
             Text(
               '$_counter',

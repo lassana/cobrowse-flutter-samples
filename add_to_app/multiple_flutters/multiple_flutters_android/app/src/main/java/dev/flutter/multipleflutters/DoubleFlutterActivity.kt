@@ -58,7 +58,9 @@ class DoubleFlutterActivity : FragmentActivity(), EngineBindingsDelegate {
             val engine = if (i == 0) topBindings.engine else bottomBindings.engine
             FlutterEngineCache.getInstance().put(engineId.toString(), engine)
             val flutterFragment =
-                FlutterFragment.withCachedEngine(engineId.toString()).build<FlutterFragment>()
+                FlutterFragment.withCachedEngine(engineId.toString())
+                    .transparencyMode(io.flutter.embedding.android.TransparencyMode.opaque)
+                    .build<FlutterFragment>()
             fragmentManager
                 .beginTransaction()
                 .add(
