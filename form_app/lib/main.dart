@@ -2,6 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'package:cobrowse_sdk_flutter/cobrowseio.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -46,7 +47,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: '/',
-      builder: (context, state) => const HomePage(),
+      builder: (context, state) => HomePage(),
       routes: [
         for (final demo in demos)
           GoRoute(
@@ -72,7 +73,10 @@ class FormApp extends StatelessWidget {
 }
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  HomePage({super.key}) {
+    // Warm up the Cobrowse SDK
+    CobrowseIO.instance;
+  }
 
   @override
   Widget build(BuildContext context) {
