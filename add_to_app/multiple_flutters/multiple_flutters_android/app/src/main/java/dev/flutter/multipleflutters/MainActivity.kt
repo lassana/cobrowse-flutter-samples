@@ -1,10 +1,10 @@
 package dev.flutter.multipleflutters
 
 import android.content.Intent
+import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 
 /**
  * The activity that uses standard platform UI APIs.
