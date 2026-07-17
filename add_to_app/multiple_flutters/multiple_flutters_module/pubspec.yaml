@@ -12,7 +12,7 @@ dependencies:
   url_launcher: ^6.0.6
 
   cupertino_icons: ^1.0.0
-  cobrowse_sdk_flutter: ^0.0.15
+  cobrowse_sdk_flutter: ^0.0.16
 
 dev_dependencies:
   analysis_defaults:
