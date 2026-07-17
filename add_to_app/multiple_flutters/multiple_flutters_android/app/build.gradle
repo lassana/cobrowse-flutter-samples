@@ -49,5 +49,5 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
     implementation project(':flutter')
 
-    implementation 'io.cobrowse:cobrowse-sdk-android:3.14.3'
+    implementation 'io.cobrowse:cobrowse-sdk-android:3.15.0'
 }
