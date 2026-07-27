@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart' as launcher;
+import 'package:cobrowse_sdk_flutter/cobrowseio.dart';
 
 void main() => runApp(const MyApp(color: Colors.blue));
 
@@ -77,6 +78,7 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            Redacted(child: const Text('This text is redacted')),
             const Text('You have pushed the button this many times:'),
             Text(
               '$_counter',
