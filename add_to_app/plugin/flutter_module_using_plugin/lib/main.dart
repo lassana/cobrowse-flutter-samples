@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -9,15 +10,32 @@ import 'package:url_launcher/url_launcher.dart' as launcher;
 
 import 'cell.dart';
 
+/// A channel that handles Cobrowse-related messages.
+MethodChannel _cobrowseChannel = const MethodChannel(
+  'dev.flutter.example/cobrowse',
+);
+
 /// The entrypoint for the flutter module.
 void main() {
   // This call ensures the Flutter binding has been set up before creating the
   // MethodChannel-based model.
   WidgetsFlutterBinding.ensureInitialized();
 
+  _cobrowseChannel.setMethodCallHandler(_handleCobrowseMessage);
+
   final model = CounterModel();
 
   runApp(ChangeNotifierProvider.value(value: model, child: const MyApp()));
+}
+
+Future<dynamic> _handleCobrowseMessage(MethodCall call) async {
+  if (call.method == 'ios_simulateTouch') {
+    // Build a touch event and simulate it within the Flutter environment
+    _AgentTouchEvent touch = _AgentTouchEvent._build(
+      call.arguments as Map,
+    );
+    touch._simulateTouch();
+  }
 }
 
 /// This is on alternate entrypoint for this module to display Flutter UI in
@@ -169,6 +187,13 @@ class Contents extends StatelessWidget {
                     child: const Text('Exit this screen'),
                   ),
                 ],
+                TextField(
+                  controller: TextEditingController(text: "Lorem Inpum"),
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 8.0),
+                  ),
+                ),
               ],
             ),
           ),
@@ -176,4 +201,97 @@ class Contents extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Base class for all agent events.
+abstract class _AgentEvent {}
+
+/// Represents a remote touch event coming from the agent dashboard.
+class _AgentTouchEvent extends _AgentEvent {
+  final String id;
+  final String state;
+  final Offset position;
+  final Offset owner;
+  final DateTime timestamp;
+
+  _AgentTouchEvent._({
+    required this.id,
+    required this.state,
+    required this.position,
+    required this.owner,
+    required this.timestamp,
+  });
+
+  static _AgentTouchEvent _build(Map event) {
+    _AgentTouchEvent rvalue = _AgentTouchEvent._(
+      id: event['id'] as String,
+      state: event['state'] as String,
+      position: Offset(
+        event['positionX'] as double,
+        event['positionY'] as double,
+      ),
+      owner: Offset(
+        event['ownerX'] as double,
+        event['ownerY'] as double,
+      ),
+      timestamp: DateTime.parse(event['timestamp'] as String),
+    );
+    return rvalue;
+  }
+
+  bool get isStart => state.toLowerCase() == 'touchstart';
+  bool get isMove => state.toLowerCase() == 'touchmove';
+  bool get isEnd => state.toLowerCase() == 'touchend';
+}
+
+extension _AgentTouchEventExtensions on _AgentTouchEvent {
+  // Simulates a user touch within the active Flutter view.
+  void _simulateTouch() {
+    if (isMove && _AgentTouchGlobalState().lastEvent is PointerMoveEvent) {
+      // Ignore touchmove events until touchdown is performed
+      return;
+    }
+
+    double tapX = position.dx - owner.dx;
+    double tapY = position.dy - owner.dy;
+
+    PointerEvent event;
+    if (isMove) {
+      event = PointerMoveEvent(
+        pointer: 1,
+        position: Offset(tapX, tapX),
+      );
+    } else if (isStart) {
+      event = PointerDownEvent(
+        pointer: 1,
+        position: Offset(tapX, tapY),
+      );
+    } else if (isEnd) {
+      event = PointerUpEvent(
+        pointer: 1,
+        position: Offset(tapX, tapY),
+      );
+    } else {
+      // Unexpected touch event, ignoring
+      return;
+    }
+
+    _AgentTouchGlobalState().lastEvent = event;
+    GestureBinding.instance.handlePointerEvent(event);
+  }
+}
+
+/// Keeps track of the last touch event simulated by the SDK.
+class _AgentTouchGlobalState {
+  // Singleton instance.
+  static final _AgentTouchGlobalState _instance =
+      _AgentTouchGlobalState._internal();
+
+  factory _AgentTouchGlobalState() {
+    return _instance;
+  }
+
+  _AgentTouchGlobalState._internal();
+
+  PointerEvent? lastEvent;
 }
