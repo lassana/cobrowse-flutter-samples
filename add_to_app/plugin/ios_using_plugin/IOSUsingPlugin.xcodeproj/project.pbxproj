@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 51;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -17,6 +17,7 @@
 		2618367C2353DC9700E2709C /* IOSUsingPluginUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2618367B2353DC9700E2709C /* IOSUsingPluginUITests.swift */; };
 		7F7D69224AF0B2B657F5121D /* Pods_IOSUsingPlugin.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 35ECA0FD9E37E64B5CF8BA4D /* Pods_IOSUsingPlugin.framework */; };
 		89862CAA5309DF86C9602101 /* Pods_IOSUsingPluginUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 58ABCB907A9725E9C77C5875 /* Pods_IOSUsingPluginUITests.framework */; };
+		CE0276922EDF2E7200EF9232 /* FlutterViewController+Cobrowse.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0276912EDF2E6F00EF9232 /* FlutterViewController+Cobrowse.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -58,6 +59,7 @@
 		6FD6181B4ABC0217217D125F /* Pods_IOSUsingPluginTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_IOSUsingPluginTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		9EF4D3F69A8A2DAF318D5D8F /* Pods-IOSUsingPlugin.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IOSUsingPlugin.release.xcconfig"; path = "Target Support Files/Pods-IOSUsingPlugin/Pods-IOSUsingPlugin.release.xcconfig"; sourceTree = "<group>"; };
 		BF8095192EC0A98CBABFC968 /* Pods-IOSUsingPluginUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IOSUsingPluginUITests.debug.xcconfig"; path = "Target Support Files/Pods-IOSUsingPluginUITests/Pods-IOSUsingPluginUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		CE0276912EDF2E6F00EF9232 /* FlutterViewController+Cobrowse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlutterViewController+Cobrowse.swift"; sourceTree = "<group>"; };
 		D2BE8518A3FAC05A3EF43C4A /* Pods-IOSUsingPlugin.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IOSUsingPlugin.debug.xcconfig"; path = "Target Support Files/Pods-IOSUsingPlugin/Pods-IOSUsingPlugin.debug.xcconfig"; sourceTree = "<group>"; };
 		F7C79933251EF79100650C20 /* Info-Release.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Info-Release.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -115,6 +117,7 @@
 		2618365A2353DC9600E2709C /* IOSUsingPlugin */ = {
 			isa = PBXGroup;
 			children = (
+				CE0276912EDF2E6F00EF9232 /* FlutterViewController+Cobrowse.swift */,
 				2618365B2353DC9600E2709C /* AppDelegate.swift */,
 				2618365D2353DC9600E2709C /* ViewController.swift */,
 				2618365F2353DC9600E2709C /* Main.storyboard */,
@@ -180,6 +183,7 @@
 				261836552353DC9600E2709C /* Frameworks */,
 				261836562353DC9600E2709C /* Resources */,
 				7EE0349058A10AC76854983D /* [CP] Embed Pods Frameworks */,
+				044EAA4028882F09077AF9AD /* [CP-User] Embed Flutter Build flutter_module_using_plugin Script */,
 			);
 			buildRules = (
 			);
@@ -299,6 +303,16 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		044EAA4028882F09077AF9AD /* [CP-User] Embed Flutter Build flutter_module_using_plugin Script */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			name = "[CP-User] Embed Flutter Build flutter_module_using_plugin Script";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nset -u\nsource \"${SRCROOT}/../flutter_module_using_plugin/.ios/Flutter/flutter_export_environment.sh\"\nexport VERBOSE_SCRIPT_LOGGING=1 && \"$FLUTTER_ROOT\"/packages/flutter_tools/bin/xcode_backend.sh embed_and_thin";
+		};
 		264480D6F3CD53569FEE3FD4 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -401,6 +415,7 @@
 			files = (
 				2618365E2353DC9600E2709C /* ViewController.swift in Sources */,
 				2618365C2353DC9600E2709C /* AppDelegate.swift in Sources */,
+				CE0276922EDF2E7200EF9232 /* FlutterViewController+Cobrowse.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
